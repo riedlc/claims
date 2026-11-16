@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claims of Emergence in AI Should Be Grounded in Information Decomposition</title>
+  <meta name="description" content="Riedl & Rosas (NeurIPS 2026, Spotlight). Information decomposition as a unifying formal framework for claims of synergy and emergence in AI systems.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+    table td, table th { vertical-align: top; }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-gray-900">
+  <!-- Header -->
+  <header class="max-w-4xl mx-auto px-6 pt-16 pb-8 text-center">
+    <p class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-4">NeurIPS'26 · Position Paper Track · <span class="text-gray-900 font-bold">SPOTLIGHT</span> 🔦</p>
+    <h1 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">Claims of emergence in AI should be grounded in information decomposition</h1>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-8">
+      <a href="https://arxiv.org/abs/2610.28479" class="inline-flex items-center gap-[7px] px-[18px] py-[9px] text-[0.9rem] bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition font-medium">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Paper
+      </a>
+      <a href="https://github.com/riedlc/emergence" class="inline-flex items-center gap-[7px] px-[18px] py-[9px] text-[0.9rem] border border-gray-300 rounded-lg hover:bg-gray-50 transition font-medium">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        Quick Start Code
+      </a>
+      <a href="https://twitter.com/intent/tweet?text=Claims%20of%20emergence%20in%20AI%20should%20be%20grounded%20in%20information%20decomposition%20(NeurIPS%202026%20Spotlight)&url=https://arxiv.org/abs/2610.28479" class="inline-flex items-center gap-[7px] px-[18px] py-[9px] text-[0.9rem] border border-gray-300 rounded-lg hover:bg-gray-50 transition font-medium">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Share on X
+      </a>
+      <a href="https://bsky.app/intent/compose?text=Claims%20of%20emergence%20in%20AI%20should%20be%20grounded%20in%20information%20decomposition%20(NeurIPS%202026%20Spotlight)%20https%3A%2F%2Farxiv.org%2Fabs%2F2610.28479" class="inline-flex items-center gap-[7px] px-[18px] py-[9px] text-[0.9rem] border border-gray-300 rounded-lg hover:bg-gray-50 transition font-medium">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+        Share on Bluesky
+      </a>
+    </div>
+
+    <!-- Authors -->
+    <div class="grid grid-cols-2 gap-6 max-w-2xl mx-auto">
+      <div>
+        <a href="https://www.christophriedl.net/" class="text-blue-600 hover:underline font-medium">Christoph Riedl</a>
+        <div class="text-sm text-gray-500 mt-1 space-y-0.5">
+          <p>Khoury College of Computer Sciences</p>
+          <p>Northeastern University</p>
+        </div>
+      </div>
+      <div>
+        <span class="text-gray-900 font-medium">Fernando E. Rosas</span>
+        <div class="text-sm text-gray-500 mt-1 space-y-0.5">
+          <p>Department of Informatics</p>
+          <p>University of Sussex</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-6 pb-16">
+
+    <!-- Abstract -->
+    <section class="mb-12 bg-gray-50 rounded-xl p-6 border border-gray-200">
+      <h2 class="text-xl font-semibold mb-3 text-gray-900">Abstract</h2>
+      <div class="text-gray-700 leading-relaxed space-y-3">
+        <p>When a language model develops capabilities not traceable to its individual components, when a multi-agent AI system outperforms each agent on its own, or when a human-AI pair succeeds where either fails in isolation, AI researchers describe it as a case of “synergy” or “emergence”. However, these are usually informal assessments not supported by a theoretical framework, making these claims impossible to compare or even meaningfully dispute.</p>
+        <p>Here we argue that information decomposition can serve as a unifying formal framework to operationalize assessments about synergy in AI systems. Information decomposition provides a way to distinguish qualitatively different types of information, including unique information available from individual components, redundant information shared across multiple components, and synergistic information accessible only from parts taken together. This gives claims of emergence a precise, falsifiable criterion: <strong>a system’s behavior is emergent only if it carries synergistic information about task-relevant outcomes.</strong></p>
+        <p>We apply this lens to attention heads, autonomous agents, and human-AI teams, showing how it organizes existing knowledge across scales and substrates, while also generating cross-level conjectures that siloed fields would miss.</p>
+      </div>
+    </section>
+
+    <!-- Key claim -->
+    <section class="mb-12">
+      <blockquote class="border-l-4 border-gray-900 bg-gradient-to-br from-gray-50 to-gray-100 rounded-r-xl px-6 py-6 md:px-8">
+        <p class="text-xs font-medium uppercase tracking-wide text-gray-500 mb-3">Our position</p>
+        <p class="text-xl md:text-2xl font-semibold leading-snug text-gray-900">We propose PID—applied either as an exact computation or as a conceptual scaffold—as a framework to conceptualize collective intelligence across scales (within and across agents) and substrates (artificial and human).</p>
+      </blockquote>
+    </section>
+
+    <!-- Worked example papers (prominent links) -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-2 text-gray-900">Three Worked Examples</h2>
+      <p class="text-gray-700 leading-relaxed mb-4">These cases differ in scale and substrate, yet make the same structural claim: the capabilities of the whole became “more than the sum of its parts.” Each is a full paper in its own right.</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="https://arxiv.org/abs/2601.06851" class="group block bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-5 border border-gray-200 hover:border-gray-400 hover:shadow-sm transition">
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Within LLMs</p>
+          <h3 class="font-semibold text-gray-900 mb-2">A Brain-Like Synergistic Core in LLMs Drives Behaviour and Learning</h3>
+          <p class="text-sm text-gray-600 mb-3">Urbina-Rodriguez et al. · arXiv:2601.06851</p>
+          <span class="text-sm font-medium text-blue-600 group-hover:underline">Read the paper →</span>
+        </a>
+        <a href="https://riedlc.github.io/Emergent-Coordination-in-Multi-Agent-Language-Models/" class="group block bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-5 border border-gray-200 hover:border-gray-400 hover:shadow-sm transition">
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Across agents</p>
+          <h3 class="font-semibold text-gray-900 mb-2">Emergent Coordination in Multi-Agent Language Models</h3>
+          <p class="text-sm text-gray-600 mb-3">Riedl · ICLR 2026</p>
+          <span class="text-sm font-medium text-blue-600 group-hover:underline">Project page →</span>
+        </a>
+        <a href="https://riedlc.github.io/Quantifying-Human-AI-Synergy/" class="group block bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-5 border border-gray-200 hover:border-gray-400 hover:shadow-sm transition">
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Humans + AI</p>
+          <h3 class="font-semibold text-gray-900 mb-2">Quantifying Human-AI Synergy</h3>
+          <p class="text-sm text-gray-600 mb-3">Riedl &amp; Weidmann · 2026</p>
+          <span class="text-sm font-medium text-blue-600 group-hover:underline">Project page →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PID primer -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">A Primer on Partial Information Decomposition</h2>
+      <div class="text-gray-700 leading-relaxed space-y-4">
+        <p>PID focuses on a deceptively simple question: given a collection of variables representing the parts of a system, how is the information they contain distributed among them? Concretely,</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>how much of that information is contained in individual variables alone (<strong>unique information</strong>),</li>
+          <li>how much is contained in several different variables (<strong>redundancy</strong>), and</li>
+          <li>how much is contained in groups of variables without being accessible from any subset of them (<strong>synergy</strong>)?</li>
+        </ul>
+        <p>Formally, PID considers source variables \(X_1, \dots, X_n\) that hold information about a target variable \(Y\). For example, \(X_i\) could represent behavioral time-series of agents in a multi-agent system and \(Y\) their performance. The total information that the sources have about the target is captured by Shannon’s mutual information \(I(X_1,\dots,X_n;Y)\). For \(n=2\) sources, PID decomposes it into four information atoms:</p>
+        $$I(X_1,X_2;Y) = \underbrace{\mathrm{Red}(X_1,X_2;Y) + \mathrm{Un}(X_1;Y|X_2)}_{I(X_1;Y)} + \underbrace{\mathrm{Un}(X_2;Y|X_1) + \mathrm{Syn}(X_1,X_2;Y)}_{I(X_2;Y|X_1)}$$
+        <p>This gives three equations and four unknowns. Establishing how to calculate one of the above atoms determines the others. A common choice is to specify their redundancy via the minimum mutual information (MMI) criterion, \(\mathrm{Red}(X_1,X_2;Y) = \min\{I(X_1;Y), I(X_2;Y)\}\). The PID literature has proposed several alternatives, and none of them is universally preferable—practitioners need to choose between operationalizations based on domain knowledge and properties of the data and problem of interest.</p>
+      </div>
+      <div class="mt-6">
+        <img src="fig1.png" alt="Information decomposition Venn diagram and the PID conceptual triangle" class="w-full rounded-lg border border-gray-200">
+        <p class="text-sm text-gray-600 italic mt-2"><strong>Figure 1.</strong> a) Information decomposition with two source variables \(X_1\) and \(X_2\), and target variable \(Y\). b) The PID conceptual triangle resolves ambiguities in system dynamics. Integration conflates redundancy (integration-as-oneness) with synergy (complementary cooperation). Differentiation conflates unique information (strict independence) with synergy (interactive differentiation). Locality conflates unique (singularly local) with redundant (multiply local) information, whereas synergistic representations are strictly de-localized (adapted from Luppi et al.).</p>
+      </div>
+      <div class="text-gray-700 leading-relaxed space-y-4 mt-6">
+        <p>For \(n \ge 3\) sources the number of information atoms grows super-exponentially, making the full decomposition intractable for six or more variables. Practical strategies include targeting specific atoms of interest, evaluating reduced decompositions, computing the full decomposition over small subsets (e.g., all triplets) and aggregating, or computing scalar summaries such as the O-information.</p>
+        <p>The distribution of information across PID atoms dictates a fundamental architectural tradeoff: <em>redundant information provides robustness (since it is found in multiple signals) while synergistic information provides efficiency.</em> Even without engaging with the computational aspects of PID, the conceptual toolkit and vocabulary of redundant, unique, and synergistic information allow researchers to navigate important tradeoffs that are central for understanding complex systems.</p>
+        <p>PID entails four architectural principles governing synergy in any system—circuit, agent team, or human-AI collaboration:</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-4 border border-gray-200">
+          <h3 class="font-semibold text-gray-900 mb-1">Differentiation requirement</h3>
+          <p class="text-sm text-gray-600">To generate synergy the system’s components must be either functionally differentiated or modularized by context. If the parts are perfectly synchronized, cloned, or otherwise highly coupled, they can only provide redundant information.</p>
+        </div>
+        <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-4 border border-gray-200">
+          <h3 class="font-semibold text-gray-900 mb-1">Representational capacity</h3>
+          <p class="text-sm text-gray-600">Synergy provides functional advantages as it can encode more information than redundancy atoms for a given system size.</p>
+        </div>
+        <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-4 border border-gray-200">
+          <h3 class="font-semibold text-gray-900 mb-1">Temporal emergence</h3>
+          <p class="text-sm text-gray-600">Emergent properties are not present in the instantaneous microstate alone, but arise diachronically through processes unfolding over time.</p>
+        </div>
+        <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-4 border border-gray-200">
+          <h3 class="font-semibold text-gray-900 mb-1">Fragility-vs-robustness tradeoff</h3>
+          <p class="text-sm text-gray-600">Synergy is associated with fragility, while redundancy is inherently robust. Because emergent synergy relies on precise structural heterogeneity, it is inherently unstable and highly sensitive to the specific input signals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three emergence tests -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">Three Tests of Emergence</h2>
+      <div class="text-gray-700 leading-relaxed space-y-4">
+        <p>How can one test whether the whole is more than the sum of its parts? Building on the idea of information decomposition, one can cast emergence as information about a system’s temporal evolution (future states of the whole) that cannot be traced to the current state of its parts. This gives a data-driven, quantifiable criterion amenable to empirical testing with falsifiable conjectures against specific null hypotheses.</p>
+      </div>
+      <div class="space-y-4 mt-6">
+        <div class="rounded-lg p-5 border border-gray-200">
+          <h3 class="font-semibold text-gray-900 mb-2"><span class="text-gray-400 mr-1">1.</span> Emergence capacity</h3>
+          <div class="text-gray-700 leading-relaxed space-y-2">
+            <p>Probes the ability of a system to host <em>any</em> emergent variable. For each pair of sources \((i,j)\), define the target as their joint future state \(T_{ij,t+\ell} \equiv (X_{i,t+\ell}, X_{j,t+\ell})\), where \(\ell\) is the integration timescale, and compute the two-source PID. A positive pairwise dynamical synergy</p>
+            $$\mathrm{Syn}_{ij} > 0$$
+            <p>indicates that the macro captures predictive information about the joint future not recoverable from any single component. A common approach is to take the median over all pairs as system-level synergy capacity. <span class="text-gray-500">Limited to synergy of order \(k=2\), but does not rely on the definition of a whole-system macro signal.</span></p>
+          </div>
+        </div>
+        <div class="rounded-lg p-5 border border-gray-200">
+          <h3 class="font-semibold text-gray-900 mb-2"><span class="text-gray-400 mr-1">2.</span> Unique information criterion</h3>
+          <div class="text-gray-700 leading-relaxed space-y-2">
+            <p>Evaluates a specific macroscopic feature \(V_t\) against the formal criteria for causal emergence: a feature \(V_t\) is emergent if it possesses predictive power about the system’s future that is unique with respect to the state of its individual parts:</p>
+            $$\mathrm{Un}(V_t; X_{t+\ell} \mid X_t) > 0$$
+            <p>While this is the most theoretically rigorous way to identify an emergent feature, <span class="text-gray-500">it is computationally demanding because it requires full knowledge of the statistics of the—potentially high-dimensional—microscopic dynamics.</span></p>
+          </div>
+        </div>
+        <div class="rounded-lg p-5 border border-gray-200">
+          <h3 class="font-semibold text-gray-900 mb-2"><span class="text-gray-400 mr-1">3.</span> Practical criterion</h3>
+          <div class="text-gray-700 leading-relaxed space-y-2">
+            <p>Asks whether a macro signal \(V_t = f(X_t)\) contains predictive information beyond any individual part:</p>
+            $$\Psi_\ell(V) = I(V_t; V_{t+\ell}) - \sum_{k=1}^{n} I(X_{k,t}; V_{t+\ell})$$
+            <p>A positive value indicates that the macro’s self-predictability exceeds what the sum of its parts can explain, indicating dynamical synergy. It acts as a coarse, order-agnostic screen sensitive to synergy of any order \(\ge 2\). <span class="text-gray-500">However, it is penalized by redundancy across parts, which can make the score negative even when higher-order synergy exists.</span></p>
+          </div>
+        </div>
+      </div>
+      <a href="https://github.com/riedlc/emergence" class="mt-6 flex items-center gap-4 bg-gray-900 text-white rounded-lg p-5 hover:bg-gray-800 transition">
+        <svg class="shrink-0" width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        <div>
+          <p class="font-semibold">Quick start: the three emergence tests on a toy Ising system</p>
+          <p class="text-sm text-gray-300">A minimal, exactly solvable system on which the emergence capacity, unique-information and practical criteria can be understood before being applied to real data. github.com/riedlc/emergence →</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Worked example 1 -->
+    <section class="mb-12">
+      <p class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Worked example 1</p>
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">Synergy Within LLMs</h2>
+      <div class="text-gray-700 leading-relaxed space-y-4">
+        <p>How is information processing organized within LLMs? Urbina-Rodriguez et al. treat attention heads and mixture-of-experts (MoE) modules as nodes, record each unit’s token-by-token activity, and apply a time-lagged PID (ΦID) to the resulting multivariate time series. They compute bivariate ΦID for every pair of heads (or experts), which they aggregate into a per-unit synergy-redundancy rank.</p>
+        <p>Middle layers show synergistic processing while early and late layers exhibit a dominance of redundancy—a striking analog of the unimodal-to-transmodal gradient observed in the human brain. These results hold across multiple LLM families. Moreover, the synergistic core is learned, not hardwired: it is absent in randomly initialized networks. The synergistic core is causally necessary for capabilities that demand integration: ablating synergistic heads degrades complex task performance disproportionately compared to ablating redundant heads. RL-based fine-tuning of synergistic regions produces larger performance gains than fine-tuning redundant components.</p>
+      </div>
+      <div class="mt-6">
+        <img src="fig2.png" alt="Synergistic core and redundant periphery in Gemma 3 4B" class="w-full rounded-lg border border-gray-200">
+        <p class="text-sm text-gray-600 italic mt-2"><strong>Figure 2.</strong> LLMs exhibit a synergistic core surrounded by a redundant periphery. a) Heatmaps of synergy and redundancy between pairs of attention heads in Gemma 3 4B. b) Heatmap of the synergy-redundancy ranks in Gemma 3 4B. Adapted from Urbina-Rodriguez et al.</p>
+      </div>
+      <a href="https://arxiv.org/abs/2601.06851" class="inline-block mt-3 text-sm font-medium text-blue-600 hover:underline">Read Urbina-Rodriguez et al. (arXiv:2601.06851) →</a>
+    </section>
+
+    <!-- Worked example 2 -->
+    <section class="mb-12">
+      <p class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Worked example 2</p>
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">Synergy Across Agents in Multi-Agent Systems</h2>
+      <div class="text-gray-700 leading-relaxed space-y-4">
+        <p>When multi-agent systems outperform single agents, authors often attribute this to “greater-than-the-sum-of-its-parts” effects. To test if this emergence is genuine, Riedl developed a simple group task in which agents propose integers whose sum needs to match a hidden target number. Blind to group size and peers’ guesses, agents receive only collective “too high” or “too low” feedback. A Theory of Mind (ToM) condition instructs agents to “think about what other agents might do.”</p>
+        <p>Using group error as macro signal, both the emergence capacity criterion and the practical emergence criterion are significantly above zero, confirming dynamical emergence. Total Stability is indistinguishable from zero in the Plain and Persona conditions but sharply elevated in the ToM condition. This suggests the ToM intervention acts as a control parameter, steering the multi-agent system from a chaotic regime into a deep basin of attraction where collective behavior stabilizes. Neither synergy nor redundancy alone predicts success, while their interaction does: multi-agent coordination requires balancing integration with differentiation across the PID lattice.</p>
+      </div>
+      <div class="mt-6">
+        <img src="fig3.png" alt="Emergence criteria across Plain, Persona and Persona + ToM conditions" class="w-full md:w-4/5 mx-auto rounded-lg border border-gray-200">
+        <p class="text-sm text-gray-600 italic mt-2"><strong>Figure 3.</strong> Emergent synergy in multi-agent LLM systems. a) Practical emergence criterion (bias corrected). b) Emergence capacity dynamical synergy (bias corrected). c) Total Stability (time-delayed mutual information of triplets). Stars indicate significance level of Wilcoxon test. Adapted from Riedl (ICLR 2026). *** p &lt; 0.001; * p &lt; 0.05.</p>
+      </div>
+      <a href="https://riedlc.github.io/Emergent-Coordination-in-Multi-Agent-Language-Models/" class="inline-block mt-3 text-sm font-medium text-blue-600 hover:underline">Emergent Coordination in Multi-Agent Language Models — project page →</a>
+    </section>
+
+    <!-- Worked example 3 -->
+    <section class="mb-12">
+      <p class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Worked example 3</p>
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">Human-AI Synergy</h2>
+      <div class="text-gray-700 leading-relaxed space-y-4">
+        <p>Studies of human-AI interaction typically measure performance uplift by comparing a “human-only” and a “human-and-AI” condition. Those comparisons do not distinguish whether gains are additive, substitutive, or non-linearly synergistic. Riedl and Weidmann studied human-AI collaboration using item response theory, isolating latent AI ability, human solo ability, and human collaborative ability. We map this behavioral decomposition onto the conceptual lattice of PID:</p>
+        $$I(H,A;Y) = \mathrm{Un}(H) + \mathrm{Un}(A) + \mathrm{Red}(H,A;Y) + \mathrm{Syn}(H,A;Y)$$
+        <p>Because the emergence criterion requires only \(\mathrm{Syn} > 0\), one does not need to isolate the synergistic atom directly: it suffices to bound the other three and show that a positive residual survives. <strong>The residual is not unique human information</strong>—solo and collaborative ability are statistically distinct latent traits. <strong>The residual is not unique AI information</strong>—users still improve significantly on items the AI could not solve alone. <strong>Redundancy is starved on the hard-item regime.</strong> And <strong>the residual carries the structural fingerprint of synergy</strong>: human ToM predicts collaborative but not solo ability, and when ToM is zero, access to AI provides no benefit.</p>
+        <p>Taken together, these tests leave a positive residual that none of the other three atoms can absorb, which is a lower bound on \(\mathrm{Syn}(H,A;Y)\) and exactly what the emergence criterion requires, obtained from evidence never collected with PID in mind.</p>
+      </div>
+      <div class="mt-6">
+        <img src="fig4.png" alt="Human-AI synergy placed on the PID triangle" class="w-full md:w-4/5 mx-auto rounded-lg border border-gray-200">
+        <p class="text-sm text-gray-600 italic mt-2"><strong>Figure 4.</strong> Viewing human-AI synergy through an information decomposition lens unifies existing theories about substitution, linear and non-linear complementarity.</p>
+      </div>
+      <a href="https://riedlc.github.io/Quantifying-Human-AI-Synergy/" class="inline-block mt-3 text-sm font-medium text-blue-600 hover:underline">Quantifying Human-AI Synergy — project page →</a>
+    </section>
+
+    <!-- Exhibit: Five conjectures -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-2 text-gray-900">Five Cross-Level Conjectures</h2>
+      <p class="text-gray-700 leading-relaxed mb-4">This perspective reveals hidden cross-layer connections to guide future research, which we summarize in five conjectures with testable hypotheses.</p>
+      <div class="rounded-xl border border-gray-300 overflow-hidden">
+        <div class="bg-gray-900 text-white px-5 py-3">
+          <p class="text-xs font-medium uppercase tracking-wide text-gray-400">Exhibit</p>
+          <p class="font-semibold">Conjectures and hypotheses in testable form</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left min-w-[600px]">
+            <thead class="bg-gray-50 border-b border-gray-200 text-gray-900">
+              <tr>
+                <th class="px-4 py-3 font-semibold w-1/4">Conjecture</th>
+                <th class="px-4 py-3 font-semibold w-[37%]">PID account</th>
+                <th class="px-4 py-3 font-semibold">Testable hypothesis</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-700">
+              <tr>
+                <td class="px-4 py-3"><span class="text-gray-400 font-semibold">1</span> <strong class="text-gray-900">Grokking as redundancy-to-synergy transition</strong></td>
+                <td class="px-4 py-3">Grokking should correspond to a measurable phase transition in the PID spectrum: redundancy-dominated during memorization, shifting abruptly to synergy at the generalization jump.</td>
+                <td class="px-4 py-3">Track O-information Ω of the hidden representation across training; confirmed if Ω flips from positive to negative within the test-accuracy jump (and an Ω-penalty delays it), falsified if Ω drifts smoothly with train accuracy.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3"><span class="text-gray-400 font-semibold">2</span> <strong class="text-gray-900">Jagged intelligence as a factored-representation boundary</strong></td>
+                <td class="px-4 py-3">Task difficulty tracks not human-perceived difficulty but synergistic depth: the degree to which the correct answer depends on jointly considering independently informative factors.</td>
+                <td class="px-4 py-3">Score each task by synergistic depth \(\mathrm{Syn}(F_1,\dots,F_k;Y)\); confirmed if accuracy falls with depth after partialling out human-rated difficulty, falsified if accuracy is unrelated to Syn or difficulty dominates once depth is controlled.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3"><span class="text-gray-400 font-semibold">3</span> <strong class="text-gray-900">Test-time compute as synergy unrolling</strong></td>
+                <td class="px-4 py-3">CoT acts as an algorithmic compressor of per-step synergistic load, converting within-pass synergistic integration into sequential redundant lookbacks across tokens.</td>
+                <td class="px-4 py-3">Measure per-pass synergy (synergy-redundancy rank) for a reasoning vs. base model; confirmed if the reasoning model shows lower per-pass synergy and compute gains shrink with synergistic depth, falsified if its per-pass synergy is equal or higher.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3"><span class="text-gray-400 font-semibold">4</span> <strong class="text-gray-900">Multi-turn degradation and path-dependent synergy collapse</strong></td>
+                <td class="px-4 py-3">Multi-turn degradation, input-order sensitivity, and prompt-sequence effects in multi-agent settings share one cause: disrupted access to synergistic information.</td>
+                <td class="px-4 py-3">Regress the single-turn-minus-multi-turn accuracy drop Δ on synergistic depth; confirmed if Δ rises with depth and is zero for redundancy-dominated tasks (Ω &gt; 0), falsified if Δ is uncorrelated with depth.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3"><span class="text-gray-400 font-semibold">5</span> <strong class="text-gray-900">Theory of mind as a cross-level control parameter</strong></td>
+                <td class="px-4 py-3">Across all three levels, a structurally analogous mechanism shifts systems from factored to synergistic processing: high-ToM human inputs should differentially activate the model’s synergistic core.</td>
+                <td class="px-4 py-3">Vary input ToM demand (e.g., via CausalToM) and measure synergy-redundancy rank of the synergistic-core heads; confirmed if high-ToM inputs raise core synergy but not the periphery, falsified if core synergy is insensitive to ToM demand.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical guidelines (Table S1) -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-2 text-gray-900">Practical Guidelines</h2>
+      <p class="text-gray-700 leading-relaxed mb-4">The choice of parts, target, timescale, and redundancy measure is not given by the theory. Claims about synergy and emergence are bounded by those modeling choices, which should be founded on theoretical arguments and supplemented by robustness tests.</p>
+      <div class="overflow-x-auto rounded-lg border border-gray-200">
+        <table class="w-full text-sm text-left min-w-[680px]">
+          <thead class="bg-gray-50 border-b border-gray-200 text-gray-900">
+            <tr>
+              <th class="px-3 py-3 font-semibold">Stage</th>
+              <th class="px-3 py-3 font-semibold">Question</th>
+              <th class="px-3 py-3 font-semibold">Recommended approach</th>
+              <th class="px-3 py-3 font-semibold">Key caveat</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 text-gray-700">
+            <tr>
+              <td class="px-3 py-3 font-semibold text-gray-900">Decide</td>
+              <td class="px-3 py-3">What are the parts, target, and timescale?</td>
+              <td class="px-3 py-3">Fix parts, target, timescale ℓ, and redundancy measure on theoretical grounds</td>
+              <td class="px-3 py-3">Not given by the theory; claims are bounded by these choices. Substantiate claims by demonstrating robustness across granularities (e.g., heads and experts), orders (e.g., pairs/triplets), and targets (e.g., group error and principal component)</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-semibold text-gray-900" rowspan="6">Estimate</td>
+              <td class="px-3 py-3">Small system (n ≲ 5), full structure needed</td>
+              <td class="px-3 py-3">Exact PID, named redundancy measure (BROJA bivariate; I<sub>ccs</sub>/I<sub>min</sub> discrete)</td>
+              <td class="px-3 py-3">Report the measure; check ≥ 2 for robustness</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3">Large system, net balance suffices</td>
+              <td class="px-3 py-3">Localized/gradient O-information</td>
+              <td class="px-3 py-3">Conflates Red/Syn; use per-node, not one global number; report strength measure (S-information or total correlation) to distinguish more synergy from less redundancy; size-matched random baseline to address bias</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3">“Is there any emergence?” screen</td>
+              <td class="px-3 py-3">Emergence-capacity (pairwise Syn &gt; 0); Ψ<sub>ℓ</sub>(V) &gt; 0</td>
+              <td class="px-3 py-3">Negative Ψ inconclusive (redundancy subtracted up to n times); consider redundancy-corrected Ψ(k, q)</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3">LLM circuits—which units</td>
+              <td class="px-3 py-3">Pairwise/subset synergy → per-node ranks (as in the core work)</td>
+              <td class="px-3 py-3">Blind to high-order; needs null; add ablation for causal claims</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3">Dynamical / multi-agent over time</td>
+              <td class="px-3 py-3">TDMI-based causal-emergence / ΦID</td>
+              <td class="px-3 py-3">Requires block-shuffled nulls; timescale ℓ is a choice; state ℓ and report at least one alternative ℓ</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3">Continuous non-Gaussian activations</td>
+              <td class="px-3 py-3">Copula normalization or non-parametric estimators</td>
+              <td class="px-3 py-3">Gaussian PID may misestimate; report sample-size sensitivity</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-semibold text-gray-900" rowspan="2">Report</td>
+              <td class="px-3 py-3">Reporting Syn estimates</td>
+              <td class="px-3 py-3">Establish that findings are generated by interaction, not simple diffusion, shared experimental cues, autocorrelation, estimator bias, finite-samples bias, bias from alphabet size, etc.; report bias-corrected estimate against a suitable null (block-shuffled for time series; row-shuffled or functional otherwise)</td>
+              <td class="px-3 py-3">Syn is a residual of large estimated quantities, so error compounds; plug-in MI is positively biased and inflates synergy</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3">Comparing across conditions, models, or layers</td>
+              <td class="px-3 py-3">Normalize (by H(target) or I(X;Y)) or use synergy–redundancy ranks; matched nulls per condition</td>
+              <td class="px-3 py-3">Differences in source entropy masquerade as differences in synergy; result depends on null family</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3 font-semibold text-gray-900" rowspan="2">Interpret</td>
+              <td class="px-3 py-3">Making causal claims</td>
+              <td class="px-3 py-3">Attribute synergy to a design lever; randomize the lever (ablation, persona, ToM prompt, routing k)</td>
+              <td class="px-3 py-3">Observational synergy ≠ interventional synergy; correlational PID alone does not license a causal reading</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-3">Making mechanism claims</td>
+              <td class="px-3 py-3">Treat PID atoms as a description of behavior; support mechanism claims by ablation or by fitting models of increasing interaction order and comparing their fit</td>
+              <td class="px-3 py-3">High-order behavior ≠ high-order mechanism</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-gray-600 italic mt-2"><strong>Table S1.</strong> Practical guidelines for applying information decomposition across the research workflow.</p>
+    </section>
+
+    <!-- Box S1 -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">Reporting Guidelines for Synergy Claims</h2>
+      <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+        <p class="text-xs font-medium uppercase tracking-wide text-gray-500 mb-1">Box S1</p>
+        <p class="text-gray-700 leading-relaxed mb-5">Claims about synergy or emergence can be compared and disputed only if the choices that bound it are visible. Table S1 recommends which analysis to run; this box outlines how to report them.</p>
+        <div class="grid md:grid-cols-2 gap-x-8 gap-y-6 text-sm text-gray-700">
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">A. The claim</h3>
+            <ol class="space-y-1.5 list-decimal pl-6">
+              <li><strong>Quantity and sign:</strong> exact quantity, expression, sign convention.</li>
+              <li><strong>Order:</strong> n, order k detected, how larger systems were reduced and aggregated (rule and range across subsets).</li>
+              <li><strong>Reading:</strong> observational vs. interventional; behavior vs. mechanism; highest rung reached (detect → localize → identify causally → control → predict).</li>
+              <li><strong>Scope:</strong> systems, tasks, and scales covered; generality asserted and the cross-context evidence; what the claim does not show.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">B. The modeling choices</h3>
+            <ol start="5" class="space-y-1.5 list-decimal pl-6">
+              <li><strong>Parts:</strong> unit, reason for the granularity, one alternative.</li>
+              <li><strong>Target:</strong> Y or macro V; fixed, derived, or learned; one alternative.</li>
+              <li><strong>Timescale:</strong> static or dynamical; numeric ℓ; sensitivity across ℓ.</li>
+              <li><strong>Redundancy measure:</strong> which, why, non-negativity, a second measure from a different family, able to disagree with the first.</li>
+              <li><strong>Estimator and sample:</strong> data model, residualization, discretisation, N vs. alphabet and effective N (autocorrelation, mixing), bias correction.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">C. The comparison</h3>
+            <ol start="10" class="space-y-1.5 list-decimal pl-6">
+              <li><strong>Null model:</strong> what it preserves and destroys; surrogates; correction; nulls are one-sided.</li>
+              <li><strong>Strength beside balance:</strong> report Ω or Ψ<sub>ℓ</sub>(V) next to total information.</li>
+              <li><strong>Whole-minus-sum caveat:</strong> negative Ψ<sub>ℓ</sub>(V) is inconclusive; a positive Ψ<sub>ℓ</sub>(V) with a vanishing sum term reflects the macro, not synergy; redundancy is subtracted up to n times.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">D. The pipeline</h3>
+            <ol start="13" class="space-y-1.5 list-decimal pl-6">
+              <li><strong>Ground truth:</strong> pipeline recovers known atoms on COPY, XOR, AND, and UNQ; the last separates MMI from BROJA.</li>
+              <li><strong>Provenance:</strong> software versions, code, seeds, replicates, sample counts.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="text-sm text-gray-600 mt-6 pt-4 border-t border-gray-200"><strong class="text-gray-900">How to use this box.</strong> These are questions a claim should be able to answer, not conditions to be satisfied. Every item has legitimate exceptions; state the reason rather than tick the box. An item that cannot be answered should be reported as unanswered rather than omitted. Reasoned deviation is good practice; silent deviation is what this box is meant to end.</p>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900">Citation</h2>
+      <div class="relative">
+        <pre id="bibtex" class="bg-gray-900 text-gray-100 rounded-lg p-4 text-sm overflow-x-auto font-mono">@inproceedings{riedl2026claims,
+  title     = {Claims of emergence in AI should be grounded in information decomposition},
+  author    = {Riedl, Christoph and Rosas, Fernando E.},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  volume    = {39},
+  url       = {https://arxiv.org/abs/2610.28479}
+}</pre>
+        <button onclick="copyBibtex()" class="absolute top-3 right-3 p-2 bg-gray-700 hover:bg-gray-600 rounded-md transition" title="Copy to clipboard">
+          <svg id="copyIcon" width="16" height="16" fill="none" stroke="#d1d5db" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg id="checkIcon" class="hidden" width="16" height="16" fill="none" stroke="#4ade80" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <span id="copiedMsg" class="hidden absolute top-3 right-14 text-xs text-green-400 bg-gray-800 px-2 py-1 rounded">Copied!</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-sm text-gray-500 pt-8 border-t border-gray-200">
+      <p>Christoph Riedl · Northeastern University &nbsp;|&nbsp; Fernando E. Rosas · University of Sussex</p>
+    </footer>
+  </main>
+
+  <script>
+    function copyBibtex() {
+      const text = document.getElementById('bibtex').textContent;
+      navigator.clipboard.writeText(text);
+      document.getElementById('copyIcon').classList.add('hidden');
+      document.getElementById('checkIcon').classList.remove('hidden');
+      document.getElementById('copiedMsg').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('copyIcon').classList.remove('hidden');
+        document.getElementById('checkIcon').classList.add('hidden');
+        document.getElementById('copiedMsg').classList.add('hidden');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
